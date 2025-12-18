@@ -1,0 +1,510 @@
+/* Css Index */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* BODY */
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #f0f2f5;
+  color: #31083e;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+
+}
+
+
+/* HEADER */
+header {
+  background: #ff32d990;
+  color: white;
+  padding: 20px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  top: 0;
+  position: fixed;
+  width: 100%;
+  height: 80px;
+}
+
+nav a {
+  color: white;
+  margin-left: 20px;
+  text-decoration: none;
+}
+
+nav a:hover {
+  color: #fbff00;
+}
+
+/* SEARCH */
+.search-bar {
+  display: flex;
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.search-bar input {
+  border: none;
+  padding: 8px 12px;
+  outline: none;
+}
+
+.search-bar button {
+  background: #f700ff;
+  border: none;
+  padding: 8px 12px;
+  color: white;
+  cursor: pointer;
+}
+
+/* HERO */
+.hero {
+  background: white;
+  text-align: center;
+  padding: 120px 20px 80px 20px;
+}
+
+.hero img {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  border: 4px solid #ff00e1;
+  object-fit: cover;
+  margin-bottom: 20px;
+}
+
+/* SECTION */
+section {
+  max-width: 1000px;
+  margin: auto;
+  padding: 60px 20px;
+}
+
+.section-title {
+  font-size: 1.8rem;
+  margin-bottom: 20px;
+  border-left: 5px solid #f2ff006c;
+  padding-left: 10px;
+}
+
+/* CARROSSEL */
+.carrosel {
+  display: flex;
+  gap: 20px;
+
+  width: 100%;
+  max-width: 100%;
+
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  padding-bottom: 15px;
+
+  overflow-x: scroll;
+
+}
+
+.card {
+  flex: 0 0 auto;
+  width: 280px;
+  height: 320px;
+
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* CADASTRO */
+.login-box {
+  background: rgba(234, 34, 204, 0.5);
+  padding: 25px;
+  border-radius: 12px;
+  max-width: 400px;
+  margin: auto;
+}
+
+.login-box label {
+  display: block;
+  margin-top: 10px;
+}
+
+.login-box input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.login-box button {
+  margin-top: 15px;
+  width: 100%;
+  padding: 10px;
+  background: #7B1FA2;
+  border: none;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.login-box button:hover {
+  background: #ca71f0;
+}
+
+
+.erro {
+  color: #eefc53;
+  display: block;
+  margin-top: 10px;
+  text-align: center;
+  font-weight: bold;
+}
+.container-principal { 
+  flex: 1;
+  margin-top: 80px;
+} 
+
+footer {
+  background: #121212;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  position: relative; 
+  margin-top: auto;
+  flex-shrink: 0;
+  margin-top: auto; 
+  display: block;
+}
+
+.explorar {
+  width: 100%;
+  padding: 40px 0;
+}
+
+explorar-wrapper {
+  max-width: 1000px;
+  margin: auto;
+}
+
+.carrosel::-webkit-scrollbar {
+  height: 10px;
+}
+
+ .carrosel::-webkit-scrollbar-track {
+  background: #f0f0f0;
+  border-radius: 10px;
+}
+
+.carrosel::-webkit-scrollbar-thumb {
+  background: grey;
+  border-radius: 10px;
+}
+.container {
+  max-width: 100%;
+  overflow-x: visible;
+}
+
+/* Css Perfil */
+
+* {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    
+    body {
+      background-color:#fff; 
+      padding-top: 55px; 
+      padding-bottom: 100px;
+      min-height: 100vh; 
+    }
+
+    
+    .header-perfil {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: #ff32d9;
+      color: white;
+      text-align: center;
+      padding: 15px 0;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1); 
+      z-index: 1000; 
+      display: block;
+
+  
+    }
+
+    .header-perfil h1 {
+    font-size: 20px; 
+    margin: 0;      
+}
+
+    .perfil-container {
+      max-width: 400px; 
+      margin: 0 auto; 
+      padding: 20px;
+      background: #fff;
+      border-radius: 15px; /* cantos arredondados */
+      box-shadow: 0 5px 15px black; /* sombra rosa */
+      text-align: center;
+    }
+
+    /* Área que envolve o avatar */
+    .avatar-container {
+      position: relative;
+      width: 140px;
+      height: 140px;
+      margin: 0 auto 20px auto; /* centraliza e adiciona espaço abaixo */
+    }
+
+    /* Estilização do avatar (foto do perfil) */
+    .avatar {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%; /* formato circular */
+      border: 4px solid #ff32d990 ; /* borda rosa */
+      box-shadow: 0 0 10px plum; /* sombra suave */
+      background: #f8f8f8; /* cor de fundo padrão */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden; /* impede que a imagem ultrapasse o círculo */
+      cursor: pointer;
+      transition: transform 0.3s ease; /* efeito de transição */
+    }
+
+    
+    .avatar:hover {
+      transform: scale(1.05);
+    }
+
+   
+    .add-photo-btn {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 40px;
+      height: 40px;
+      background-color:rgb(223, 71, 144);
+      border-radius: 50%; 
+      border: 3px solid white;
+      color: white;
+      font-size: 28px 2px;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgb(22, 20, 20) ;
+      transition: background-color 0.3s ease;
+      z-index: 10;
+      transform: translateY(-1px);
+    }
+
+    
+    .add-photo-btn:hover {
+      background-color:rgb(169, 18, 91) ;
+    }
+
+   
+    #uploadFoto {
+      display: none;
+    }
+
+   
+    .dados-perfil h2 {
+      font-size: 1.6rem;
+      color: #333;
+      margin-bottom: 10px;
+    }
+
+    /* Estilo do e-mail */
+    .dados-perfil p {
+      font-size: 1.1rem;
+      color: #666;
+      margin-bottom: 6px;
+    }
+
+    /* Banner promocional */
+    .promo-banner {
+      margin-top: 20px;
+      background-color: #ffe6e6;
+      color:#31083e;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-weight: bold;
+      display: inline-block;
+    }
+
+    
+    footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 60px;
+      background: white;
+      border-top: 1px solid #ddd;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.1);
+      z-index: 1000;
+    }
+
+  
+    footer button {
+      background: none;
+      border: none;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #333;
+      cursor: pointer;
+      padding: 10px 15px;
+      transition: color 0.3s ease;
+    }
+    footer button:hover {
+      color: yellow;
+    }
+
+    .btn-home {
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: white;
+  font-size: 1.4rem;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+
+.btn-home:hover {
+  color: yellow;
+}
+
+.roupas-carrosel {
+  display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 15px;
+  padding: 10px 0; scroll-behavior: smooth; width: 100%;
+}
+
+.roupas-carrosel::-webkit-scrollbar { height: 10px; }
+.roupas-carrosel::-webkit-scrollbar-track { background: #f0f0f0; border-radius: 10px; }
+.roupas-carrosel::-webkit-scrollbar-thumb { background: grey; border-radius: 10px; }
+
+.card-roupa {
+  flex: 0 0 auto;
+  display: flex; 
+  flex-direction: column;
+  align-items: center; 
+  width: 150px; 
+  background: white;
+  border-radius: 8px; 
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  padding: 10px; 
+  text-align: center;
+  position: relative;
+  border: 1px solid #ccc;
+}
+
+.card-roupa img { 
+  width: 100%; 
+  height: 160px; 
+  object-fit: cover;
+  border-radius: 6px;
+  margin-bottom: 5px;
+   }
+
+
+.card-roupa span { 
+  display: block; 
+  margin-top: 8px; 
+  font-weight: 600; }
+
+
+.form-roupa { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+.form-roupa input, .form-roupa button {
+  padding: 10px; border-radius: 8px; border: 1px solid #ccc;
+}
+.form-roupa button { 
+  background: #7B1FA2; 
+  color: white; 
+  border: none; 
+  cursor: pointer; }
+
+.form-roupa button:hover { 
+  background: #ca71f0;
+ }
+
+
+footer {
+  position: fixed; bottom: 0; left: 0; width: 100%;
+  height: 60px; background: white;
+  display: flex; justify-content: space-around; align-items: center;
+  border-top: 1px solid #ddd; box-shadow: 0 -2px 8px rgba(0,0,0,0.1);
+}
+
+footer button {
+  background: none; border: none; font-size: 1rem; font-weight: 600;
+  color: #333; cursor: pointer; padding: 10px 15px;
+}
+footer button:hover { color: yellow; }
+
+.card-info span {
+    display: block;
+    font-size: 0.9em;
+    color: #333;
+    margin-bottom: 3px;
+}
+
+
+.btn-remover {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background:#f700ff;
+    color: white;
+    border: none;
+    border-radius: 50%; 
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1em;
+    padding: 0;
+    transition: background-color 0.2s;
+}
+
+.btn-remover:hover {
+    background-color:yellow;
+}
+
+.minhas-roupas h3 {
+    font-size: 1.5rem; 
+    color: rgba(234, 34, 204, 0.5);
+    margin-top: 30px; 
+    margin-bottom: 15px; 
+    text-align: center; 
+    padding-bottom: 5px;
+}

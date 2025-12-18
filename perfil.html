@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perfil</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+  <header class="header-perfil">
+    <a href="index.html" class="btn-home" title="Voltar para o início">
+    <i class="fa-solid fa-house"></i>
+    </a>
+    <h1>Meu Perfil</h1>
+
+  </header>
+
+
+  <main class="perfil-container" role="main" aria-label="Perfil do usuário">
+    <div class="avatar-container">
+      
+      <div class="avatar" id="fotoPerfil" title="Clique para adicionar foto">
+        
+        <svg width="80" height="80" viewBox="0 0 24 24" fill="#ff4f81" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+          <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4z"/>
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M4 20c0-2.67 5.33-4 8-4s8 1.33 8 4v1H4v-1z"/>
+        </svg>
+      </div>
+      
+      <label for="uploadFoto" class="add-photo-btn" title="Adicionar foto">+</label>
+
+      
+      <input type="file" id="uploadFoto" accept="image/*" />
+    </div>
+
+    <div class="dados-perfil">
+      <h2 id="mostrarUsuario">usuario</h2>
+      <p id="mostrarEmail">email@exemplo.com</p>
+    </div>
+  
+  </main>
+
+  <footer role="navigation" aria-label="Menu principal">
+    <button type="button" onclick>Explorar</button>
+    <button type="button" onclick=>Carrinho</button>
+    <button type="button" onclick=>Vender</button>
+  </footer>
+
+
+
+  <script>
+   
+  
+    function setFotoPerfil(src) {
+      const avatar = document.getElementById('fotoPerfil');
+      avatar.style.backgroundImage = `url(${src})`;
+      avatar.style.backgroundSize = 'cover';
+      avatar.style.backgroundPosition = 'center';
+      /* Remove o ícone SVG padrão */
+      while (avatar.firstChild) {
+        avatar.removeChild(avatar.firstChild);
+      }
+    }
+
+    
+    
+    document.addEventListener('DOMContentLoaded', () => {
+      const username = localStorage.getItem('username') || 'usuario';
+      const email = localStorage.getItem('email') || 'email@exemplo.com';
+      const fotoPerfil = localStorage.getItem('fotoPerfil');
+
+      document.getElementById('mostrarUsuario').textContent = '@' + username;
+      document.getElementById('mostrarEmail').textContent = email;
+
+      if (fotoPerfil) {
+        setFotoPerfil(fotoPerfil);
+      }
+    });
+
+   
+    document.getElementById('uploadFoto').addEventListener('change', function() {
+      const file = this.files[0];
+      if (file && file.type.startsWith('image/')) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          setFotoPerfil(e.target.result);
+          localStorage.setItem('fotoPerfil', e.target.result);
+        };
+        reader.readAsDataURL(file);
+      }
+     
+    });
+
+    
+  </script>
+
+  <section class="minhas-roupas">
+  <h3>Minhas Roupas</h3>
+
+
+  <div class="form-roupa">
+    <input type="text" id="nomeRoupa" placeholder="Nome da roupa">
+    <input type="number" id="precoRoupa" placeholder="Preço (R$)">
+    <input type="file" id="fotoRoupa" accept="image/*">
+    <button onclick="adicionarRoupa()">Adicionar</button>
+  </div>
+
+  
+  <div class="roupas-carrosel" id="carroselRoupas"></div>
+</section>
+
+
+</section>
+
+
+<script>
+
+  let roupas = JSON.parse(localStorage.getItem('roupas')) || [];
+
+  
+  function removerRoupa(index) {
+  
+    if (confirm('Tem certeza que deseja remover esta roupa?')) {
+      roupas.splice(index, 1); 
+      localStorage.setItem('roupas', JSON.stringify(roupas));
+      mostrarRoupas(); 
+    }
+  }
+
+  function adicionarRoupa() {
+  
+    const nome = document.getElementById('nomeRoupa').value;
+    const preco = document.getElementById('precoRoupa').value;
+    const fotoInput = document.getElementById('fotoRoupa');
+    const foto = fotoInput.files[0];
+
+    if (!nome || !preco || !foto) {
+      alert('Preencha todos os campos');
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const roupa = {
+        nome,
+        preco,
+        foto: e.target.result
+      };
+
+      roupas.push(roupa);
+      localStorage.setItem('roupas', JSON.stringify(roupas));
+
+      mostrarRoupas();
+    };
+
+    reader.readAsDataURL(foto);
+
+    document.getElementById('nomeRoupa').value = '';
+    document.getElementById('precoRoupa').value = '';
+    fotoInput.value = '';
+  }
+
+  
+  function mostrarRoupas() {
+    
+    const carrosel = document.getElementById('carroselRoupas');
+    carrosel.innerHTML = '';
+
+    roupas.forEach((roupa, index) => { 
+      const card = document.createElement('div');
+      card.classList.add('card-roupa');
+
+      card.innerHTML = `
+        <img src="${roupa.foto}">
+        <div class="card-info">
+          <span>${roupa.nome}</span>
+          <span>R$ ${roupa.preco}</span>
+        </div>
+        <button class="btn-remover" onclick="removerRoupa(${index})" title="Remover roupa">
+          <i class="fa-solid fa-trash-can"></i>
+        </button>
+      `;
+      carrosel.appendChild(card);
+    });
+  }
+
+ 
+  mostrarRoupas();
+</script>
+
+</body>
+</html>

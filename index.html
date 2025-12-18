@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyCloset</title>
+  <!-- Ícones -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <link rel="stylesheet" href="css/style.css">
+<!--HTML-->
+</head>
+<body>
+
+  <header>
+    <h1>MyCloset</h1>
+    <nav>
+      <a href="#inicio">Inicio</a>
+      <a href="#explorar">Explorar</a>
+      <a href="#cadastro">Cadastro</a>
+    </nav>
+
+    <form class="search-bar">
+        <input type="text" placeholder="Buscar..." />
+        <button type="submit"><i class="fas fa-search"></i></button>
+    </form>
+  </header>
+
+  <!-- Seção principal -->
+  <section class="hero" id="inicio">
+    <img src="icone.jpg">
+    <h2>Olá, essa é a nossa aplicação web! </h2>
+    <p>É uma aplicação web para o seu dia a dia. Você tem opções de montar looks, realizar compras e explorar no mundo do estilo. Nele você pode, também, ver outros usuários, assim compartilhando e interagindo gostos.</p>
+  </section>
+
+  
+  <!-- Seção Explorar -->
+ <section id="explorar">
+  <div class="explorar-wrapper">
+    <div class="carrosel">
+      <article class="card">
+        <img src="roupa1.jpg" alt="Imagem 1">
+      </article>
+
+      <article class="card">
+        <img src="roupa2.jpg" alt="Imagem 2">
+      </article>
+
+      <article class="card">
+        <img src="roupa3.jpg" alt="Imagem 3">
+      </article>
+      <article class="card">
+        <img src="roupa4.jpg"alt="Imagem 4">
+
+      </article>
+    </div>
+  </div>
+</section>
+
+ 
+
+
+<section id="cadastro">
+
+  <div class="login-box">
+    <h3>Crie sua conta no MyCloset!</h3>
+
+    <form onsubmit="return validarSenha()">
+      <label for="username">Usuário</label>
+      <input type="text" id="username" name="username" placeholder="Seu usuário" required>
+
+      <label for="email">Email</label>
+      <input type="text" id="email" name="email" placeholder="Seu email" required>
+
+      <label for="senha">Senha</label>
+      <input type="password" id="senha" name="senha" placeholder="Sua senha" required>
+
+      <label for="confirmarSenha">Confirmar Senha</label>
+      <input type="password" id="confirmarSenha" name="confirmarSenha" placeholder="Confirmar senha" required>
+
+      <span id="mensagemErro" class="erro"></span>
+
+      <button type="submit">Cadastrar</button>
+    </form>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 MyCloset -WEB PROJECT. Todos os direitos reservados.</p>
+  </footer>
+
+</section>
+
+ <script>
+  
+  function validarSenha(event) {
+
+  const username = document.getElementById('username').value;
+  const email = document.getElementById('email').value;
+  const senha = document.getElementById('senha').value;
+  const confirmarSenha = document.getElementById('confirmarSenha').value;
+  const mensagemErro = document.getElementById('mensagemErro');
+
+  
+  if (username === '' || email === '' || senha === '' || confirmarSenha === '') {
+    mensagemErro.textContent = "Por favor, preencha todos os campos.";
+    return false;
+  }
+
+
+  if (senha !== confirmarSenha) {
+    mensagemErro.textContent = "As senhas não coincidem!";
+    return false;
+  }
+
+  
+  mensagemErro.textContent = "";
+
+  
+  localStorage.setItem('username', username);
+  localStorage.setItem('email', email);
+
+
+  window.location.href = "perfil.html";
+
+  return false;
+}
+</script>
+
+</section>
+  
+
+</body>
+</html>
